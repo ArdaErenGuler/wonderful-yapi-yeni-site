@@ -87,6 +87,8 @@ onScroll();
 // Ön değerlendirme hesaplayıcı
 const form = document.getElementById('calc');
 const out = document.getElementById('calcOut');
+// WhatsApp: şimdilik Veysel Kaya'nın kişisel hattı. Şirket WhatsApp hattı gelince bu numara ile
+// partials/footer.html, index.html ve iletisim.html içindeki wa.me/905365143836 bağlantıları değiştirilecek.
 const WA = '905365143836';
 if (form) form.addEventListener('submit', (e) => {
   e.preventDefault();

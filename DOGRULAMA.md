@@ -14,18 +14,18 @@ Kontrol edilen sayfalar: `/`, `/kurumsal/hakkimizda`, `/kurumsal/ekibimiz`, `/il
 | Ticari unvan: Wonderful Yapı İnşaat Kentsel Dönüşüm Mühendislik Mimarlık Taahhüt İthalat ve İhracat Sanayi Ticaret LTD. ŞTİ. | Tüm sayfaların alt bilgisi |
 | Kuruluş: Aralık 2013 | Ana sayfa, Hakkımızda |
 | Merkez: Konutkent Mah. Dumlupınar Blv. No:399 Elya Center Kat 18 D:67, Çankaya / Ankara 06810 | İletişim |
-| Telefon 0536 514 38 36 ve 0312 512 90 74, e-posta wonderfulyapikentsel@gmail.com | Ana sayfa, İletişim |
+| Telefon 0536 514 38 36 ve 0312 512 90 74, e-posta wonderfulinsaat@gmail.com | Ana sayfa, İletişim (e-posta 9 Aralık 2026'da firma tarafından düzeltildi) |
 | Çalışma saatleri: Pzt–Cuma 08:30–19:00, Cmt 08:30–17:00, Pazar kapalı | İletişim |
 | 11 hizmet ve açıklamaları | Ana sayfa "Hizmet Alanlarımız" |
 | "Maliklerden ücret talep edilmez; masraflar yükleniciye aittir" notu | Ana sayfa |
 | Vizyon ve misyon metinleri | Ana sayfa |
-| Kadro: Veysel Kaya, Yasin Kızılaslan, Halil Ş., Mustafa Barış (unvanlarıyla); 4 aktif ekip üyesi | Ekibimiz |
-| Hizmet bölgesi: Ankara | Hakkımızda |
+| Kadro: Veysel Kaya (0536 514 38 36) ve Mustafa Boruç (0543 181 79 19) | Firma bildirimi, 9 Aralık 2026 |
+| Hizmet bölgesi: Ankara, Antalya, İzmir, İstanbul ve Türkiye geneli | Firma bildirimi, 9 Aralık 2026 |
 | Çalışma yaklaşımı (5 madde) | Hakkımızda |
 | "Kesin hak, emsal, kat veya idari onay vaadi verilmez" çekincesi | Ankara Dönüşüm |
 | İlk değerlendirme için hazırlanacak bilgiler | Ankara Dönüşüm |
 | Riskli yapı tespitinin lisanslı kuruluşlarca yapılması, firmanın koordinasyon rolü | Ankara Dönüşüm ("Lisanslı riskli yapı tespit süreci koordinasyonu") |
-| Ataşehir Barbaros – 94 Daire, kod WYP-A6, "Tamamlandı" | `/projeler/istanbul-atasehir-barbaros-94-daire` |
+| Ataşehir Barbaros – 94 Daire, kod WYP-A6, "Tamamlandı" | `/projeler/istanbul-atasehir-barbaros-94-daire` — gerçek görseli gelene kadar siteden kaldırıldı (9 Aralık 2026) |
 
 ## Siteden kaldırıldı (hiçbir kaynakta yok)
 
