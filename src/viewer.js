@@ -7,16 +7,12 @@ const PAIRS = {
   site: { once: 'flow/proje-site-once.webp', sonra: 'flow/proje-site-sonra.webp' },
 };
 
+// Proje adı veya yer bilgisi içermeyen temsili örnekler (gerçek proje fotoğrafları gelince projeye bağlanabilir).
 export const PROJECTS = [
-  { id: 1, ad: 'Mamak Harman 52127/2', yer: 'Harman / Mamak / Ankara', il: 'Ankara', birim: '280 Gecekondu', g: 'yamac' },
-  { id: 2, ad: 'Yenimahalle Işınlar 9744/3', yer: 'Işınlar / Yenimahalle / Ankara', il: 'Ankara', birim: '2 Blok 34 Daire', g: 'apt' },
-  { id: 3, ad: 'Yenimahalle Işınlar 9744/4', yer: 'Işınlar / Yenimahalle / Ankara', il: 'Ankara', birim: '2 Blok 34 Daire', g: 'apt' },
-  { id: 4, ad: 'Altındağ Aktaş 24282/1', yer: 'Aktaş / Altındağ / Ankara', il: 'Ankara', birim: '700 Gecekondu', g: 'site' },
-  { id: 5, ad: 'Altındağ Aktaş 23608/1', yer: 'Aktaş / Altındağ / Ankara', il: 'Ankara', birim: '412 Gecekondu', g: 'yamac' },
-  { id: 6, ad: 'Keçiören Yükseltepe 30205/6', yer: 'Yükseltepe / Keçiören / Ankara', il: 'Ankara', birim: '1 Blok 8 Daire', g: 'kose' },
-  { id: 7, ad: 'Ataşehir Barbaros', yer: 'Barbaros / Ataşehir / İstanbul', il: 'İstanbul', birim: '94 Daire', g: 'kose' },
-  { id: 8, ad: 'Hassa Yeni', yer: 'Yeni / Hassa / Hatay', il: 'Hatay', birim: '1500 Gecekondu', g: 'site' },
-  { id: 9, ad: 'Kepez', yer: 'Kepez / Antalya', il: 'Antalya', birim: '44 Gecekondu', g: 'yamac' },
+  { id: 1, ad: 'Apartman yenileme', yer: 'Temsili görselleştirme', il: 'Örnek', birim: 'Çok katlı konut', g: 'apt' },
+  { id: 2, ad: 'Köşe parsel dönüşümü', yer: 'Temsili görselleştirme', il: 'Örnek', birim: 'Konut + ticari zemin', g: 'kose' },
+  { id: 3, ad: 'Yamaç yerleşimi dönüşümü', yer: 'Temsili görselleştirme', il: 'Örnek', birim: 'Gecekondu alanı', g: 'yamac' },
+  { id: 4, ad: 'Toplu dönüşüm alanı', yer: 'Temsili görselleştirme', il: 'Örnek', birim: 'Çok bloklu site', g: 'site' },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -59,14 +55,14 @@ export function initViewer() {
     title.textContent = p.ad;
     meta.innerHTML = `<span>${p.yer}</span><b>${p.birim}</b>`;
     after.src = base + pair.sonra;
-    after.alt = `${p.ad} dönüşüm sonrası (temsili)`;
+    after.alt = `${p.ad}: dönüşüm sonrası (temsili)`;
     if (!(p.g in hasBefore)) hasBefore[p.g] = await check(base + pair.once);
     const two = hasBefore[p.g];
     stage.classList.toggle('single', !two);
     slider.closest('.ba').hidden = !two;
     if (two) {
       before.src = base + pair.once;
-      before.alt = `${p.ad} mevcut durum (temsili)`;
+      before.alt = `${p.ad}: mevcut durum (temsili)`;
       slider.value = 50;
     } else {
       before.removeAttribute('src');
@@ -78,9 +74,13 @@ export function initViewer() {
   PROJECTS.forEach((p, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.innerHTML = `<span class="n">${String(p.id).padStart(2, '0')}</span><span class="tx"><b>${p.ad}</b><small>${p.birim} · ${p.il}</small></span>`;
+    b.innerHTML = `<span class="n">${String(p.id).padStart(2, '0')}</span><span class="tx"><b>${p.ad}</b><small>${p.birim}</small></span>`;
     b.addEventListener('click', () => select(i));
     list.appendChild(b);
   });
-  select(0);
+  // projeler.html?p=4 → o projeyle aç (ana sayfadaki proje kartlarından gelinir)
+  const q = Number(new URLSearchParams(location.search).get('p'));
+  const start = Math.max(0, PROJECTS.findIndex((p) => p.id === q));
+  select(start);
+  if (q) document.getElementById('karsilastirma')?.scrollIntoView();
 }

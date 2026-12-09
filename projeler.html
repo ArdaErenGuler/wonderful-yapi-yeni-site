@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <!-- @head -->
+  <title>Projeler | Wonderful Yapı</title>
+  <meta name="description" content="Wonderful Yapı kentsel dönüşüm projeleri ve dönüşüm sürecinin temsili önce / sonra görselleştirmesi." />
+</head>
+<body class="inner pg-projeler">
+<!-- @header -->
+
+<main id="icerik">
+  <section class="page-hero">
+    <img src="/flow/proje-site-sonra.webp" alt="" fetchpriority="high" />
+    <div class="page-hero-shade"></div>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Sayfa konumu"><a href="./">Ana Sayfa</a><span aria-current="page">Projeler</span></nav>
+      <h1>Güvenle <span class="gold">yükselen</span> projeler</h1>
+      <p class="lead">Riskli yapı ve kentsel dönüşüm süreçlerinde yürüttüğümüz projeler.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Proje listesi">
+    <div class="wrap">
+      <p class="eyebrow reveal">Projelerimiz</p>
+      <h2 class="reveal">Tamamlanan <em>projeler</em></h2>
+      <div class="proj-rows">
+        <article class="proj-row reveal">
+          <figure><img src="/flow/proje-kose-sonra.webp" alt="Ataşehir Barbaros projesi (temsili görsel)" loading="lazy" /><figcaption>Temsili görsel</figcaption></figure>
+          <div>
+            <p class="status done">Tamamlandı</p>
+            <h3>Ataşehir Barbaros – 94 Daire</h3>
+            <dl>
+              <div><dt>Konum</dt><dd>Barbaros / Ataşehir / İstanbul</dd></div>
+              <div><dt>Proje türü</dt><dd>Riskli yapı ve kentsel dönüşüm</dd></div>
+              <div><dt>Proje kodu</dt><dd>WYP-A6</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="karsilastirma" class="section dark" aria-label="Önce ve sonra görselleştirmesi">
+    <div class="wrap">
+      <p class="eyebrow reveal">Dönüşümü görün</p>
+      <h2 class="reveal">Önce ve <em>sonra</em></h2>
+      <p class="sub reveal">Kentsel dönüşümün farklı yapı tiplerinde nasıl bir fark yarattığını görmek için bir örnek seçin ve görselin üzerinde sürükleyin.</p>
+      <div class="viewer">
+        <div class="proj-list" id="projList" role="group" aria-label="Örnek listesi"></div>
+        <div class="v-main">
+          <div class="v-head"><h3 id="projTitle"></h3><p id="projMeta" class="meta"></p></div>
+          <div class="v-stage">
+            <img id="imgBefore" class="v-img" alt="" decoding="async" /><img id="imgAfter" class="v-img" alt="" decoding="async" />
+            <i id="baLine" class="ba-line" aria-hidden="true"></i>
+            <span class="tag l">Önce</span><span class="tag r">Sonra</span>
+          </div>
+          <label class="ba"><span class="sr">Önce / sonra kaydırıcısı</span><input id="baSlider" type="range" min="0" max="100" value="50" /></label>
+          <p class="fine">Bu bölümdeki görseller temsili görselleştirmedir; belirli bir projeye ait değildir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- @cta -->
+</main>
+
+<!-- @footer -->
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

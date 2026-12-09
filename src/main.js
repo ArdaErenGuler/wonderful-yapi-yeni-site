@@ -2,9 +2,11 @@ import './style.css';
 import './photos.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initHero } from './hero.js';
-import { initProcess } from './process.js';
-import { initViewer } from './viewer.js';
+import './pages.css';
+// Sayfaya özel modüller yalnızca o sayfada ilgili bölüm varsa yüklenir
+const initHero = async (rm) => (await import('./hero.js')).initHero(rm);
+const initProcess = async (rm) => (await import('./process.js')).initProcess(rm);
+const initViewer = async (rm) => (await import('./viewer.js')).initViewer(rm);
 // Harita three.js kullanır; ilk açılışı hızlandırmak için ayrı dosyada yüklenir
 const initMap = async (rm) => (await import('./map.js')).initMap(rm);
 import photos from './photos.json';
@@ -29,7 +31,9 @@ const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !new
 if (rm) document.documentElement.classList.add('rm');
 
 // Her 3D bölüm bağımsız; biri başarısız olursa sayfa yine çalışır.
-Promise.all([['hero', initHero], ['process', initProcess], ['viewer', initViewer], ['map', initMap]].map(async ([name, fn]) => {
+const modules = [['#hero', initHero], ['#surec', initProcess], ['#projList', initViewer], ['#mapCanvas', initMap]]
+  .filter(([sel]) => document.querySelector(sel));
+Promise.all(modules.map(async ([name, fn]) => {
   try { await fn(rm); } catch (e) {
     console.warn('3D bölüm yüklenemedi: ' + name, e);
     document.documentElement.classList.add('no-webgl');
@@ -58,33 +62,33 @@ document.querySelectorAll('[data-count]').forEach((el) => {
   });
 });
 
-// Mobil menü
+// Mobil / tablet menü (tam ekran panel)
 const nav = document.getElementById('nav');
-document.getElementById('menuBtn').addEventListener('click', (e) => {
-  const open = nav.classList.toggle('open');
-  e.currentTarget.setAttribute('aria-expanded', open);
-});
-nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
+const menuBtn = document.getElementById('menuBtn');
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+};
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+window.matchMedia('(min-width: 1100px)').addEventListener('change', (m) => m.matches && setMenu(false));
 
-// Üst menü: kaydırınca koyu zemin + aktif bölüm çizgisi
-const top = document.querySelector('.top');
-const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 40);
+// Üst menü: kaydırınca koyu, ince zemin
+const head = document.querySelector('.site-head');
+const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 40);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-const links = [...nav.querySelectorAll('a[href^="#"]')];
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+// #bölüm bağlantısıyla açılışta ve geri gelindiğinde tarayıcı kaydırmayı sonradan uygular
+['load', 'pageshow', 'hashchange'].forEach((ev) => window.addEventListener(ev, () => requestAnimationFrame(onScroll)));
 
 // Ön değerlendirme hesaplayıcı
 const form = document.getElementById('calc');
 const out = document.getElementById('calcOut');
 const WA = '905365143836';
-form.addEventListener('submit', (e) => {
+if (form) form.addEventListener('submit', (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
   const yil = Number(f.yil);
@@ -102,3 +106,13 @@ form.addEventListener('submit', (e) => {
     <p class="fine">Bilgiler bu sayfadan sunucuya gönderilmez; yalnızca WhatsApp'ı açtığınızda mesaj metni olarak taşınır.</p>`;
   out.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'nearest' });
 });
+
+// Hizmetler: yan içindekiler listesinde görünen hizmeti vurgula
+const toc = document.querySelector('.svc-toc');
+if (toc) {
+  const tl = [...toc.querySelectorAll('a')];
+  const so = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) tl.forEach((a) => a.classList.toggle('on', a.hash === '#' + en.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.svc').forEach((s) => so.observe(s));
+}
