@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wonderful Yapı">
+  <defs>
+    <linearGradient id="wy-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1d991"/>
+      <stop offset=".55" stop-color="#d1aa55"/>
+      <stop offset="1" stop-color="#a88235"/>
+    </linearGradient>
+    <clipPath id="wy-c"><path d="M0 0H64V47L32 31L0 47Z"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0a0b"/>
+  <g fill="url(#wy-g)" transform="translate(6.4 5) scale(.8)">
+    <g clip-path="url(#wy-c)">
+      <rect x="16.1" y="26" width="4.6" height="30"/>
+      <rect x="22.9" y="17" width="4.6" height="40"/>
+      <rect x="29.7" y="8" width="4.6" height="50"/>
+      <rect x="36.5" y="12.5" width="4.6" height="46"/>
+      <rect x="43.3" y="21.5" width="4.6" height="40"/>
+    </g>
+    <path d="M3 53.6L32 39.1L61 53.6V49.2L32 34.7L3 49.2Z"/>
+    <path d="M28.4 44.2h3.3v3.3h-3.3zM32.3 44.2h3.3v3.3h-3.3zM28.4 48.1h3.3v3.3h-3.3zM32.3 48.1h3.3v3.3h-3.3z"/>
+  </g>
+</svg>

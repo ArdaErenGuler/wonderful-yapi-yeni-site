@@ -45,7 +45,7 @@ em { font-style: normal; color: var(--gold); }
 .site-head.scrolled .top { padding-block: 12px; background: rgba(5, 5, 6, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--f-head); font-weight: 700; line-height: 1; color: var(--ink); text-transform: uppercase; letter-spacing: .28em; font-size: 15px; }
 .logo small { display: block; font-size: .58em; font-weight: 600; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); margin-top: 6px; text-align: center; }
-.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 2px; background: transparent; color: var(--gold); font-size: 17px; letter-spacing: 0; border: 1px solid rgba(201, 162, 75, .6); }
+.mark { display: block; flex: none; width: 44px; height: 44px; }
 #nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 #nav a { white-space: nowrap; }
 #nav a:not(.btn) { position: relative; padding: 10px 13px; font-family: var(--f-head); font-size: 14.5px; font-weight: 500; letter-spacing: 0; text-decoration: none; color: #cfcbc0; transition: color .2s; }
@@ -241,7 +241,8 @@ em { font-style: normal; color: var(--gold); }
   .h-social, .h-index { display: none; }
   .h-scroll { right: auto; left: var(--gut); bottom: 86px; }
   .top { padding: 14px var(--gut); }
-  .logo { font-size: 13px; }
+  .logo { font-size: 13px; gap: 10px; }
+  .mark { width: 38px; height: 38px; }
   .stats .wrap { grid-template-columns: repeat(2, 1fr); }
   .process .pin { grid-template-columns: 1fr; grid-template-rows: 44% 56%; padding-inline: 0; gap: 0; }
   .proc-stage { order: -1; }

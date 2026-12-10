@@ -9,6 +9,7 @@ const initProcess = async (rm) => (await import('./process.js')).initProcess(rm)
 const initViewer = async (rm) => (await import('./viewer.js')).initViewer(rm);
 // Harita three.js kullanır; ilk açılışı hızlandırmak için ayrı dosyada yüklenir
 const initMap = async (rm) => (await import('./map.js')).initMap(rm);
+const initGallery = async () => (await import('./gallery.js')).initGallery();
 import photos from './photos.json';
 
 // Fotoğrafları manifestten yerleştir (gerçek fotoğraflar için src/photos.json yeterli)
@@ -31,7 +32,7 @@ const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !new
 if (rm) document.documentElement.classList.add('rm');
 
 // Her 3D bölüm bağımsız; biri başarısız olursa sayfa yine çalışır.
-const modules = [['#hero', initHero], ['#surec', initProcess], ['#projList', initViewer], ['#mapCanvas', initMap]]
+const modules = [['#hero', initHero], ['#surec', initProcess], ['#projList', initViewer], ['#mapCanvas', initMap], ['.gallery', initGallery]]
   .filter(([sel]) => document.querySelector(sel));
 Promise.all(modules.map(async ([name, fn]) => {
   try { await fn(rm); } catch (e) {

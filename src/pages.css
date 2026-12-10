@@ -275,3 +275,59 @@ section[id], [id="basvuru"] { scroll-margin-top: 70px; }
 .stats-words b { font-size: clamp(24px, 3vw, 40px); line-height: 1.1; letter-spacing: -.025em; }
 .stats-words span { display: block; margin-top: 6px; }
 .stats-words { padding-bottom: 56px; }
+
+/* Toplantıdan kareler galerisi */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+.g-item { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: zoom-in; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, filter .3s; filter: brightness(.9); }
+.g-item:hover { border-color: rgba(201, 162, 75, .7); }
+.g-item:hover img, .g-item:focus-visible img { transform: scale(1.05); filter: brightness(1.05); }
+#galeri .g-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+#galeri .g-item:first-child img { position: absolute; inset: 0; }
+
+.lightbox { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0, 0, 0, .94); color: var(--ink); touch-action: pan-y pinch-zoom; }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .9); }
+.lightbox img { max-width: min(92vw, 1400px); max-height: 84vh; max-height: 84dvh; width: auto; height: auto; border-radius: var(--radius); user-select: none; -webkit-user-drag: none; }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(201, 162, 75, .6); background: rgba(0, 0, 0, .6); color: var(--gold-2); font-size: 28px; line-height: 1; cursor: pointer; }
+.lb-btn:hover { background: var(--gold); color: var(--gold-ink); }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { left: 16px; top: 50%; margin-top: -23px; }
+.lb-next { right: 16px; top: 50%; margin-top: -23px; }
+.lb-count { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: var(--mute); }
+
+@media (max-width: 899px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 28px; }
+  #galeri .g-item:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
+  .lightbox img { max-width: 96vw; }
+  .lb-prev, .lb-next { top: auto; bottom: 40px; }
+}
+
+/* Öne çıkan projeler */
+.pcase { margin-top: 40px; padding: clamp(18px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: var(--surface); }
+.pcase + .pcase { margin-top: 20px; }
+.pcase-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pcase-head h3 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: -.02em; }
+.pcase-loc { margin: 6px 0 0; color: var(--gold-2); font-size: 15px; font-weight: 500; }
+.pcase-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pcase-tags li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--mute); }
+/* Fotoğraflar kendi oranlarını korur, satırdaki tüm kareler aynı yükseklikte durur (--r = en / boy) */
+.gallery-proj { display: flex; gap: 10px; margin-top: 22px; }
+.gallery-proj .g-item { flex: var(--r, 1) 1 0; min-width: 0; aspect-ratio: var(--r, 1); }
+/* Çok fotoğraflı projeler: --cols sütunlu ızgara */
+.gallery-proj-grid { display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); }
+.gallery-proj-grid .g-item { aspect-ratio: 3 / 4; }
+/* Tek fotoğraflı proje: bilgiler solda, fotoğraf sağda */
+.pcase-solo { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: start; }
+.pcase-solo .pcase-head { flex-direction: column; align-items: flex-start; justify-content: flex-start; height: 100%; }
+.pcase-note { margin: 0; color: var(--mute); font-size: 15px; }
+.pcase-solo .gallery-proj { display: block; margin-top: 0; }
+.g-plan { background: #fff; }
+.g-plan img, .g-plan:hover img { filter: none; }
+@media (max-width: 699px) {
+  .gallery-proj { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .gallery-proj .g-item { aspect-ratio: 1; }
+  .gallery-proj .g-item:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2; }
+  .pcase-solo { grid-template-columns: 1fr; gap: 18px; }
+  .pcase-solo .gallery-proj .g-item:only-child { aspect-ratio: 4 / 5; }
+}
