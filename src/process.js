@@ -25,8 +25,11 @@ export function initProcess(rm) {
   };
   if (video) {
     video.addEventListener('loadedmetadata', seek);
-    // Bazı tarayıcılar ilk kareyi ancak bir oynatma denemesinden sonra çizer
-    video.addEventListener('loadeddata', () => { video.play().then(() => { video.pause(); seek(); }).catch(() => {}); }, { once: true });
+    // iPhone gibi telefonlar videoyu ancak bir oynatma denemesinden sonra yükler ve çizer.
+    // Pil tasarrufu bu denemeyi engellerse ilk dokunuşta tekrar denenir.
+    const prime = () => video.play().then(() => { video.pause(); seek(); });
+    prime().catch(() => window.addEventListener('touchstart', () => prime().catch(() => {}), { once: true, passive: true }));
+    video.addEventListener('loadeddata', seek);
   }
 
   const show = (i) => {
@@ -44,11 +47,11 @@ export function initProcess(rm) {
   };
 
   setProgress(0);
-  if (!rm) ScrollTrigger.create({ trigger: '#surec', start: 'top top', end: 'bottom bottom', onUpdate: (s) => setProgress(s.progress) });
+  // Adımlar "hareketi azalt" açıkken de kaydırmayla ilerler: hareketi ziyaretçi kendisi yönetir
+  ScrollTrigger.create({ trigger: '#surec', start: 'top top', end: 'bottom bottom', onUpdate: (s) => setProgress(s.progress) });
   steps.forEach((el, i) => el.addEventListener('click', () => {
-    if (rm) return setProgress((i + 0.5) / N);
     const st = document.getElementById('surec');
     const top = st.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (st.offsetHeight - window.innerHeight) * ((i + 0.5) / N), behavior: 'smooth' });
+    window.scrollTo({ top: top + (st.offsetHeight - window.innerHeight) * ((i + 0.5) / N), behavior: rm ? 'auto' : 'smooth' });
   }));
 }

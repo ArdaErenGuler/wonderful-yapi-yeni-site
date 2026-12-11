@@ -217,11 +217,9 @@ em { font-style: normal; color: var(--gold); }
 .no-webgl .canvas-wrap { background: radial-gradient(circle at 60% 50%, rgba(201, 162, 75, .15), transparent 60%); }
 
 /* Azaltılmış hareket */
-.rm .hero, .rm .process { height: auto; }
+.rm .hero { height: auto; }
 .rm .hero-pin { position: relative; }
 .rm .h-index, .rm .h-scroll { display: none; }
-.rm .process .pin { position: relative; height: auto; min-height: 80vh; }
-.rm .step p { max-height: none; opacity: 1; margin-top: 6px; }
 .rm .track, .rm .h-scroll span::after { animation: none; }
 
 /* Mobil */
