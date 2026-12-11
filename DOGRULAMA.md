@@ -19,7 +19,7 @@ Kontrol edilen sayfalar: `/`, `/kurumsal/hakkimizda`, `/kurumsal/ekibimiz`, `/il
 | 11 hizmet ve açıklamaları | Ana sayfa "Hizmet Alanlarımız" |
 | "Maliklerden ücret talep edilmez; masraflar yükleniciye aittir" notu | Ana sayfa |
 | Vizyon ve misyon metinleri | Ana sayfa |
-| Kadro: Veysel Kaya (0536 514 38 36) ve Mustafa Boruç (0543 181 79 19) | Firma bildirimi, 9 Aralık 2026 |
+| Kadro: Veysel Kaya (0536 514 38 36) ve Mustafa Boruç (numarası 11 Aralık 2026'da siteden kaldırıldı) | Firma bildirimi, 9 Aralık 2026 |
 | Hizmet bölgesi: Ankara, Antalya, İzmir, İstanbul ve Türkiye geneli | Firma bildirimi, 9 Aralık 2026 |
 | Çalışma yaklaşımı (5 madde) | Hakkımızda |
 | "Kesin hak, emsal, kat veya idari onay vaadi verilmez" çekincesi | Ankara Dönüşüm |
