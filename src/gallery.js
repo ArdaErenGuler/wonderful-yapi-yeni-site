@@ -1,7 +1,7 @@
 // Fotoğraf galerisi: küçük kareye tıklayınca büyük görüntüleyici açılır.
 // JavaScript çalışmazsa bağlantılar fotoğrafı doğrudan açar.
 export function initGallery() {
-  const all = [...document.querySelectorAll('.gallery .g-item')];
+  const all = [...document.querySelectorAll('.gallery .g-item:not(.g-more)')];
   if (!all.length || !window.HTMLDialogElement) return;
   // Her galeri (ör. her proje) kendi fotoğrafları arasında gezinir
   let items = all;
@@ -31,7 +31,7 @@ export function initGallery() {
   all.forEach((a) => a.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    items = [...a.closest('.gallery').querySelectorAll('.g-item')];
+    items = [...a.closest('.gallery').querySelectorAll('.g-item:not(.g-more)')];
     show(items.indexOf(a));
     box.showModal();
     document.documentElement.style.overflow = 'hidden';

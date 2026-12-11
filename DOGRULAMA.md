@@ -46,10 +46,20 @@ Kontrol edilen sayfalar: `/`, `/kurumsal/hakkimizda`, `/kurumsal/ekibimiz`, `/il
    Rol netleşene kadar sitede yalnızca mevcut sitedeki ifade kullanıldı.
 2. Kaldırılan 9 proje ve referans listesi gerçekse: her biri için belge, fotoğraf ve firmanın rolü alınıp eklenebilir.
 3. 0312 512 90 74 numarası mevcut sitede yalnızca ana sayfada geçiyor, İletişim sayfasında yok. Hâlâ geçerli mi?
-4. KVKK Aydınlatma Metni yeni sitede taslak; mevcut sitedeki metin istenmeli.
+4. KVKK Aydınlatma Metni ve Çerez Politikası yazıldı (11 Aralık 2026); hukuk danışmanına kontrol ettirilmeli.
 5. Görseller (Google Flow ve Wikimedia) temsili; gerçek proje ve ofis fotoğrafları gerekli.
 
 ## Üslup kararı
 
 Sitede kesin rakam ve tarih verilmez; genel ifadeler kullanılır. Örnek: "Aralık 2013" yerine "2013'ten bu yana",
 "4 kişilik uzman ekip" yerine "uzman ekip". Hizmet ve süreç adımı sayıları da vurgu bandında rakamla verilmez.
+
+## Yayın öncesi kontrol (11 Aralık 2026)
+
+- "Çalışmalarımız" sayfasındaki yerler ve daire sayıları firmanın gönderdiği kentsel dönüşüm kataloğundan alındı
+  (yukarıda "kaldırıldı" denen projelerin bir kısmı bu kaynakla geri geldi).
+- Teyit: katalogdaki e-posta (info@wonderfulyapi.com) ile sitedeki adres farklı.
+- Teyit: Kepez daire planı ölçüleri, yeni proje görselleri ve videonun Antalya Kepez'e ait olduğu; Kamil Ocak binalarının firma işi olduğu.
+- Teyit: toplantı ve saha fotoğraflarında görünen kişilerden yayın izni.
+- Elya Center görselinin (Wikimedia, CC BY-SA 4.0) yükleyenine ait olduğu kesin değil.
+- Alan adı belli olunca: canonical, Open Graph ve sitemap eklenecek.

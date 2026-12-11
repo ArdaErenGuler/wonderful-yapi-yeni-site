@@ -110,6 +110,15 @@ if (form) form.addEventListener('submit', (e) => {
   out.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'nearest' });
 });
 
+// Harita: Google'a ancak ziyaretçi isterse bağlanılır
+document.querySelectorAll('[data-map]').forEach((box) => box.querySelector('button').addEventListener('click', () => {
+  const frame = document.createElement('iframe');
+  frame.title = 'Wonderful Yapı ofis konumu';
+  frame.src = box.dataset.map;
+  frame.referrerPolicy = 'no-referrer-when-downgrade';
+  box.replaceWith(frame);
+}));
+
 // Hizmetler: yan içindekiler listesinde görünen hizmeti vurgula
 const toc = document.querySelector('.svc-toc');
 if (toc) {

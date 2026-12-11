@@ -403,3 +403,116 @@ section[id], [id="basvuru"] { scroll-margin-top: 70px; }
   .proc-stage { order: 0; padding: 8px 12px 76px; }
   .proc-copy { padding: 0 var(--gut) 0 12px; align-self: center; }
 }
+
+/* Elya Center görseli: kule ana sayfada ortada, Kurumsal başlığında yazının sağında kalır */
+.split-img img[data-photo='about'] { object-position: 52% 50%; }
+.pg-kurumsal .page-hero { min-height: clamp(520px, 86vh, 780px); }
+.pg-kurumsal .page-hero > img { top: 80px; left: 20%; height: calc(100% - 80px); object-position: 50% 0; filter: brightness(.85) saturate(.9); -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.pg-kurumsal .page-hero-shade { background: linear-gradient(90deg, rgba(0, 0, 0, .75) 0%, rgba(0, 0, 0, .35) 50%, transparent 65%), linear-gradient(0deg, var(--bg) 0%, transparent 28%); }
+@media (max-width: 899px) {
+  .split-img:has(img[data-photo='about']) { aspect-ratio: 4 / 5; width: 100%; max-width: 520px; margin-inline: auto; }
+  .pg-kurumsal .page-hero { min-height: 560px; }
+  .pg-kurumsal .page-hero > img { top: 0; left: 0; height: 100%; object-position: 52% 0; filter: brightness(.7) saturate(.9); -webkit-mask-image: none; mask-image: none; }
+  .pg-kurumsal .page-hero-shade { background: linear-gradient(0deg, var(--bg) 0%, rgba(0, 0, 0, .65) 40%, rgba(0, 0, 0, .15)); }
+}
+
+/* Proje kartındaki "+N" karesi: tüm fotoğrafların olduğu sayfaya gider */
+.g-item.g-more { position: relative; overflow: hidden; }
+.g-more span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.g-more b { font-family: var(--f-head); font-size: 52px; line-height: 1; color: var(--gold); }
+.g-more:hover span, .g-more:focus-visible span { background: rgba(0, 0, 0, .45); }
+.pg-proje .gallery + p { margin-top: 28px; }
+.pg-proje .gallery + p a { color: var(--gold); }
+
+/* Kepez: daha küçük ve derli toplu kareler */
+.gallery-proj:has(> .g-more) .g-item { aspect-ratio: 4 / 3; }
+.pg-proje .gallery-proj.gallery-proj-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.pg-proje .gallery-proj.gallery-proj-grid .g-item { grid-column: auto; aspect-ratio: 1; }
+@media (max-width: 899px) {
+  .pg-proje .gallery-proj.gallery-proj-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+}
+@media (max-width: 559px) {
+  .pg-proje .gallery-proj.gallery-proj-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .pcase .gallery-proj:has(> .g-more) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pcase .gallery-proj:has(> .g-more) .g-item { grid-column: auto; aspect-ratio: 3 / 4; }
+  .g-more b { font-size: 30px; }
+  .g-more span { font-size: 9px; text-align: center; }
+}
+
+/* Çalışmalarımız: şehir şehir liste */
+.cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; align-items: start; }
+.city { border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.city-wide { grid-column: 1 / -1; }
+.city h3 { margin: 0 0 8px; color: var(--gold); font-size: 22px; }
+.city ul { list-style: none; margin: 0; padding: 0; }
+.city-wide ul { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
+.city li { display: flex; flex-direction: column; gap: 3px; padding: 12px 0; border-top: 1px solid var(--line); }
+.city li b { font-size: 15px; font-weight: 600; }
+.city li span { font-size: 13px; color: #9d9a90; }
+.city li a { font-size: 13px; color: var(--gold); padding: 4px 0; align-self: flex-start; }
+@media (max-width: 899px) { .cities, .city-wide ul { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 559px) { .cities, .city-wide ul { grid-template-columns: 1fr; } .city { padding: 18px; } }
+.pg-calismalar .city li { background: none; border-width: 1px 0 0; border-radius: 0; }
+
+/* Proje sayfasında önce / sonra */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.pair figure { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); }
+.pair img { width: 100%; height: 100%; object-fit: cover; }
+.pair-wait { display: flex; align-items: center; justify-content: center; text-align: center; border-style: dashed !important; border-color: var(--gold) !important; }
+.pair-wait p { margin: 0; padding: 16px; color: #9d9a90; font-size: 14px; }
+.pair-wait b { display: block; margin-bottom: 6px; color: var(--gold); font-family: var(--f-head); font-size: 30px; }
+.pair-tag { position: absolute; top: 12px; padding: 6px 12px; border-radius: 99px; background: rgba(0, 0, 0, .75); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; z-index: 2; }
+.pair-tag.l { left: 12px; }
+.pair-tag.r { right: 12px; }
+.pair-slider { position: relative; margin-top: 28px; aspect-ratio: 4 / 3; max-height: 640px; width: 100%; overflow: hidden; border-radius: 14px; --x: 50%; }
+.pair-slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pair-slider .after { clip-path: inset(0 0 0 var(--x)); }
+.pair-slider::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1px; background: var(--gold); pointer-events: none; }
+.pair-slider input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; touch-action: pan-y; }
+.pair-slider:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 559px) { .pair { gap: 8px; } .pair figure { aspect-ratio: 3 / 4; } .pair-wait b { font-size: 22px; } .pair-wait p { font-size: 12px; } }
+
+/* Kepez: yeni proje görselleri, video ve daire planları */
+.pg-proje .pair-slider { aspect-ratio: 16 / 9; max-height: none; }
+.gallery.gallery-renders { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+.gallery-renders .g-item { aspect-ratio: 16 / 9; overflow: hidden; }
+.gallery-renders .g-item:first-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.gallery-renders img { width: 100%; height: 100%; object-fit: cover; }
+.film { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; }
+.film video { width: 100%; height: auto; aspect-ratio: 464 / 832; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+.gallery.plans { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; align-items: start; }
+.plans figure { margin: 0; }
+.plans .g-item { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #d9d2cb; }
+.plans img { width: 100%; height: 100%; object-fit: contain; }
+.plans figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; }
+@media (max-width: 899px) {
+  .gallery.gallery-renders { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .gallery-renders .g-item:first-child { aspect-ratio: 16 / 9; }
+  .film { grid-template-columns: 1fr; gap: 24px; }
+  .film video { max-width: 340px; margin-inline: auto; }
+  .gallery.plans { grid-template-columns: 1fr; }
+}
+@media (max-width: 559px) { .pg-proje .pair-slider { aspect-ratio: 4 / 3; } }
+
+/* Projeler sayfası: bütün kartlarda kareler aynı yükseklikte */
+@media (min-width: 900px) {
+  .pg-projeler .pcase .gallery-proj { display: flex; gap: 10px; margin-top: 22px; }
+  .pg-projeler .pcase .gallery-proj .g-item { height: 200px; aspect-ratio: auto; }
+  .pg-projeler .pcase .gallery-proj .g-item:only-child { flex: 0 0 260px; }
+  .pg-projeler .pcase .gallery-proj .g-item img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 899px) {
+  .pg-projeler .pcase:not(.pcase-solo) .gallery-proj:not(.gallery-proj-grid) .g-item:only-child { grid-column: span 3; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 559px) {
+  .pg-projeler .pcase:not(.pcase-solo) .gallery-proj:not(.gallery-proj-grid) .g-item:only-child { grid-column: span 1; aspect-ratio: 1; }
+}
+
+/* Harita izni ve yasal metin bağlantıları */
+.map-consent { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; font-size: 14px; color: #9d9a90; }
+.map-consent p { margin: 0; max-width: 34ch; }
+.map-consent a, .form-legal a, .pg-kvkk .prose a { color: var(--gold); text-decoration: underline; }
+.map-consent a { font-size: 13px; padding: 6px; }
+.form-legal { margin: 10px 0 0; font-size: 13px; color: #9d9a90; }
+.pg-kvkk .prose h2 { scroll-margin-top: 110px; }
+.pg-kvkk .prose li { margin-bottom: 8px; }
