@@ -27,24 +27,26 @@ export function initHero(rm) {
     dust.set(e, Math.sin(Math.PI * t));
   };
 
-  if (rm) { apply(1); return; }
   apply(0);
 
   // Açılış animasyonu
-  gsap.from('.hero-copy > *', { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07 });
-  gsap.from(art, { scale: 1.08, opacity: 0, duration: 1.4, ease: 'power2.out' });
+  if (!rm) {
+    gsap.from('.hero-copy > *', { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07 });
+    gsap.from(art, { scale: 1.08, opacity: 0, duration: 1.4, ease: 'power2.out' });
+  }
 
   // Kaydırma: yumuşatılmış (scrub) ilerleme
   const st = { p: 0 };
   gsap.to(st, {
     p: 1, ease: 'none',
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
+    // "Hareketi azalt" açıkken de kaydırmayla dönüşür, yalnızca yumuşatma gecikmesi olmaz
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: rm ? true : 0.8 },
     onUpdate: () => apply(st.p),
   });
 
   // Fareyle hafif derinlik (parallax)
   // Fareyle 3D derinlik: bina perspektifle döner, toz katmanı ters yönde kayar
-  if (window.matchMedia('(pointer: fine)').matches) {
+  if (!rm && window.matchMedia('(pointer: fine)').matches) {
     const dustEl = document.getElementById('dust');
     gsap.set(art, { transformPerspective: 1400, transformOrigin: '70% 55%' });
     const o = { duration: 1.6, ease: 'power3' };

@@ -217,9 +217,6 @@ em { font-style: normal; color: var(--gold); }
 .no-webgl .canvas-wrap { background: radial-gradient(circle at 60% 50%, rgba(201, 162, 75, .15), transparent 60%); }
 
 /* Azaltılmış hareket */
-.rm .hero { height: auto; }
-.rm .hero-pin { position: relative; }
-.rm .h-index, .rm .h-scroll { display: none; }
 .rm .track, .rm .h-scroll span::after { animation: none; }
 
 /* Mobil */
